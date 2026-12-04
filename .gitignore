@@ -1,0 +1,78 @@
+# =========================================================
+# .gitignore cho project ESP-IDF (ESP32_GPIO_Button_ISR)
+# Lưu ý: "#" chỉ là chú thích khi đứng ở ĐẦU dòng.
+# =========================================================
+
+# ---------- Sản phẩm build (ai clone về cũng tự build lại được) ----------
+build/
+*.o
+*.a
+*.out
+*.bin
+*.elf
+*.map
+# Host-side utilities compiled on Windows
+*.exe
+# Generated in build directory
+flasher_args.json
+
+# ---------- Cấu hình ESP-IDF ----------
+# sdkconfig ĐƯỢC commit (chứa Flash 4MB, driver Boya...).
+# Chỉ bỏ qua bản sao lưu tự sinh khi chạy menuconfig.
+sdkconfig.old
+
+# ---------- Thư viện quản lý tự động ----------
+managed_components/
+/components/.idf/
+**/components/.idf/
+.espressif/
+
+# ---------- File sinh ra bởi CMake ----------
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+install_manifest.txt
+CTestTestfile.cmake
+
+# ---------- Language server (cache, sinh lại khi build) ----------
+# Lưu ý: ".clangd/" là THƯ MỤC cache; file cấu hình ".clangd" ở gốc vẫn được commit
+.clangd/
+.ccls-cache/
+compile_commands.json
+
+# ---------- Cấu hình riêng của máy (đường dẫn, cổng COM) ----------
+.vscode/
+*.user
+# General workspace files, can be from various tools
+*.workspace
+# Visual Studio Solution User Options
+*.suo
+*.sln.docstates
+
+# ---------- Python ----------
+*.pyc
+*.pyo
+*.pyd
+__pycache__/
+*.egg-info/
+dist/
+venv/
+.venv/
+env/
+
+# ---------- File tạm, log ----------
+*~
+*.swp
+*.swo
+*.bak
+*.tmp
+*.log
+
+# ---------- Rác hệ điều hành ----------
+.DS_Store
+.AppleDouble
+.LSOverride
+.directory
+Thumbs.db
+ehthumbs.db
+Desktop.ini
